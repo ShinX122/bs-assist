@@ -114,6 +114,7 @@ public class CaptureService extends Service {
         MediaProjectionManager mpm =
                 (MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE);
         projection = mpm.getMediaProjection(code, data);
+        projection.registerCallback(new MediaProjection.Callback() {}, new Handler(android.os.Looper.getMainLooper()));
 
         DisplayMetrics dm = new DisplayMetrics();
         WindowManager wm = (WindowManager) getSystemService(WINDOW_SERVICE);
